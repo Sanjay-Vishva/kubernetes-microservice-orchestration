@@ -1,0 +1,36 @@
+version: "3.9"
+
+services:
+  mysql:
+    build:
+      context: ./mysql
+    container_name: aq_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: paqs@308
+      MYSQL_DATABASE: aqi
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  api:
+    build:
+      context: ./app
+    container_name: aq_api
+    depends_on:
+      - mysql
+    ports:
+      - "5000:5000"
+    restart: always
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: aq_frontend
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+
+volumes:
+  mysql_data:

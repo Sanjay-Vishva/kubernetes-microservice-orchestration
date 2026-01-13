@@ -1,0 +1,9 @@
+### Dockerfile
+FROM mysql:latest
+
+# Copy the initialization script
+COPY mysql-init.sql /docker-entrypoint-initdb.d/
+
+# Set environment variables
+ENV MYSQL_DATABASE=aqi \
+    MYSQL_ROOT_PASSWORD=paqs@308
