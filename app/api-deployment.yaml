@@ -25,6 +25,9 @@ spec:
             - name: DB_USER
               value: root
             - name: DB_PASSWORD
-              value: paqs@308
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-secret
+                  key: MYSQL_ROOT_PASSWORD
             - name: DB_NAME
-              value: aqi
+              value: aqi    
